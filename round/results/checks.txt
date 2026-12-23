@@ -1,0 +1,18 @@
+{'ref': (8, 0.57, 34.5, 40.75, 0.5, 0.75, 0.04), 'balance': (15, 0.54, 26.0, 43.4, 0.34, 0.82, 0.04), 'bright': (13, 0.58, 25.0, 43.2, 0.46, 0.76, 0.04), 'flash': (16, 0.66, 41.0, 40.75, 0.5, 0.88, 0.04), 'eight': (8, 0.5, 37.0, 43.5, 0.4, 0.7, 0.04)}
+Closed mesh, vertices 153, faces 121, volume mm^3 59.8211
+20000 trials. Max error in distance 5.77316e-15, squared norm 1.00808e-13, energy 5.55112e-16, reciprocity 2.22045e-16
+Closed mesh, vertices 286, faces 226, volume mm^3 57.3361
+20000 trials. Max error in distance 1.09912e-14, squared norm 6.70575e-14, energy 4.44089e-16, reciprocity 2.22045e-16
+Closed mesh, vertices 248, faces 196, volume mm^3 55.8613
+20000 trials. Max error in distance 8.21565e-15, squared norm 1.67422e-13, energy 5.55112e-16, reciprocity 2.22045e-16
+Closed mesh, vertices 305, faces 241, volume mm^3 61.8308
+20000 trials. Max error in distance 1.90958e-14, squared norm 8.471e-14, energy 6.66134e-16, reciprocity 2.22045e-16
+Closed mesh, vertices 153, faces 121, volume mm^3 66.6364
+20000 trials. Max error in distance 3.77476e-15, squared norm 1.1402e-13, energy 4.44089e-16, reciprocity 2.22045e-16
+validation 5 [32768, 9101, 20, 120, 1e-09, 9, 2, 12, 1]
+axial 5 [16384, 10220, 8, 110, 1e-08, 0, 0, 12, 1]
+tilted 5 [16384, 10220, 8, 110, 1e-08, 19, 2, 12, 1]
+shadow 5 [16384, 10220, 8, 110, 1e-08, 9, 2, 20, 1]
+small 5 [16384, 10220, 8, 110, 1e-08, 9, 2, 7, 1]
+fine 5 [16384, 10220, 8, 110, 1e-08, 9, 0.5, 12, 1]
+tolerance 27 [65536, 11110, 1, 100, 1e-08, 9, 2, 12, 1]

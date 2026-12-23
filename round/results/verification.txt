@@ -1,0 +1,4 @@
+Energy sums, girdle thicknesses and scores passed.
+Spot kernel passed independent numerical integration.
+Brightness leader (13, 0.58, 25.0, 43.2, 0.46, 0.76, 0.04) sample lower 0.924140845321 competitor upper 0.923740185500685 95% model gap bound 0.010814262398445162
+Finalist replay passed.

@@ -1,0 +1,17 @@
+reference Closed mesh, vertices 153, faces 121, volume mm^3 59.8211
+20000 trials. Max error in distance 5.55112e-15, squared norm 2.40474e-13, energy 4.44089e-16, reciprocity 2.22045e-16
+thirteen Closed mesh, vertices 248, faces 196, volume mm^3 55.8613
+20000 trials. Max error in distance 5.10703e-15, squared norm 1.98952e-13, energy 5.55112e-16, reciprocity 2.22045e-16
+fifteen Closed mesh, vertices 286, faces 226, volume mm^3 57.3361
+20000 trials. Max error in distance 7.21645e-15, squared norm 2.06724e-13, energy 5.55112e-16, reciprocity 2.22045e-16
+sixteen Closed mesh, vertices 305, faces 241, volume mm^3 61.8308
+20000 trials. Max error in distance 2.17604e-14, squared norm 2.59126e-13, energy 4.44089e-16, reciprocity 2.22045e-16
+hexagon Closed mesh, vertices 31, faces 31, volume mm^3 70.3561
+20000 trials. Max error in distance 8.65974e-15, squared norm 7.88258e-14, energy 5.55112e-16, reciprocity 2.22045e-16
+square Closed mesh, vertices 41, faces 41, volume mm^3 82.6336
+20000 trials. Max error in distance 5.32907e-15, squared norm 2.39253e-13, energy 4.44089e-16, reciprocity 2.22045e-16
+rectangle Closed mesh, vertices 41, faces 41, volume mm^3 122.946
+20000 trials. Max error in distance 5.55112e-15, squared norm 8.72635e-14, energy 5.55112e-16, reciprocity 2.22045e-16
+oval Closed mesh, vertices 286, faces 226, volume mm^3 68.5651
+20000 trials. Max error in distance 1.5099e-14, squared norm 8.08242e-14, energy 4.44089e-16, reciprocity 2.22045e-16
+Geometry and first validation batches reproduced.

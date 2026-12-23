@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brilliant • Diamond cut study</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--ink:#f2f2ef;--sub:#a6b0bd;--line:#303944;--accent:#edd3a1;--bg:#0e131a}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+main{width:min(1120px,93%);margin:auto}header,.row,nav,.actions{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{height:68px;border-bottom:1px solid var(--line)}
+.wordmark{display:flex;gap:12px;align-items:center;letter-spacing:.18em;font:500 14px/1.2 system-ui;letter-spacing:.19em}
+a{color:inherit;text-decoration:none}a:hover{color:var(--accent)}
+nav{font-size:13px;color:var(--sub);gap:30px}
+h1,h2,h3{font:normal clamp(31px,4vw,48px)/1.14 Georgia,serif;margin:0;letter-spacing:-.03em}
+h2{font-size:36px}h3{font-size:26px}
+p{color:var(--sub);max-width:70ch;margin:12px 0}
+.intro{margin:30px 0 16px}
+.kicker,.tag,small,dt,th{font:500 11px/1.5 ui-monospace,monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--sub)}
+.kicker{color:var(--accent);margin-bottom:8px}
+button,select{cursor:pointer;background:transparent;color:var(--ink);border:1px solid var(--line);border-radius:5px;font:inherit;font-size:14px;padding:9px 14px}
+option{background:var(--bg)}
+button:hover,select:hover{border-color:var(--sub)}
+button:focus-visible,select:focus-visible,input:focus-visible,canvas:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.switch{display:inline-flex}
+.switch button{border-radius:0;color:var(--sub)}
+.switch button:first-child{border-radius:5px 0 0 5px}
+.switch button:last-child{border-radius:0 5px 5px 0}
+button[aria-pressed=true],#play{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.stage{display:grid;grid-template-columns:1fr 1fr;position:relative;cursor:ew-resize;touch-action:pan-y;user-select:none;background:radial-gradient(closest-side at 25% 48%,#232d3a,transparent),radial-gradient(closest-side at 75% 48%,#232d3a,transparent)}
+.stage>div{text-align:center;padding:15px 0}
+.stage>div+div{border-left:1px solid var(--line)}
+.stage img{display:block;width:min(78%,41vh,420px);aspect-ratio:1;margin:8px auto 18px;pointer-events:none;filter:drop-shadow(0 10px 14px #0006)}
+.stage b{font-size:clamp(16px,1.9vw,22px);font-weight:500;letter-spacing:-.02em}
+.stage .tag{display:block;margin-bottom:3px}
+#pick{padding:5px 9px;background:var(--bg);max-width:100%;font-size:clamp(14px,1.6vw,18px)}
+#readout{font:14px monospace;color:var(--accent);width:60px;text-align:right}
+.playbar{display:flex;gap:24px;align-items:center;border-block:1px solid var(--line);padding:16px 0;margin-top:8px}
+#play{min-width:100px;font-weight:600}
+input[type=range]{accent-color:var(--accent);flex:1;cursor:pointer;min-width:60px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);margin:23px 0 14px;gap:24px}
+.metrics div{display:flex;flex-direction:column;gap:4px;padding-left:16px;border-left:1px solid var(--line)}
+.metrics div:first-child{padding-left:0;border:none}
+.metrics b{color:var(--accent);font:normal clamp(23px,3vw,34px)/1.2 Georgia,serif}
+.metrics span,.note,footer{font-size:13px;color:var(--sub)}
+section+section,footer{margin-top:42px;border-top:1px solid var(--line);padding:32px 0 0}
+.design{display:grid;grid-template-columns:55% 1fr;gap:32px;align-items:center}
+canvas{width:100%;display:block;touch-action:none;cursor:grab}
+canvas:active{cursor:grabbing}
+.views{display:flex;justify-content:center;gap:8px}
+dl{margin:0}dl div{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid var(--line)}
+dd{font-variant-numeric:tabular-nums;margin:0}
+.actions{justify-content:flex-start;flex-wrap:wrap;margin-top:18px}
+table{border-collapse:collapse;font-variant-numeric:tabular-nums;width:100%;margin:20px 0}
+th,td{text-align:right;border-bottom:1px solid var(--line);padding:11px 6px}
+td:first-child,th:first-child{text-align:left}
+.best{color:var(--accent)}
+details{padding:18px 0;border-top:1px solid var(--line)}
+summary{cursor:pointer}details a,footer a{text-decoration:underline;text-underline-offset:3px}
+footer{padding-bottom:36px}
+@media(max-width:740px){
+ header{height:56px}nav{gap:12px;font-size:12px}.wordmark{font-size:12px}
+ .intro,.row{align-items:flex-start;flex-direction:column;gap:12px}.intro{margin-top:20px}
+ .stage img{width:95%;margin-bottom:10px}.stage>div{padding:8px 0}
+ .metrics{gap:8px}.metrics div{padding-left:8px}.metrics span,small,.tag{font-size:11px;letter-spacing:0}
+ .playbar{gap:8px}#play{min-width:76px;padding:8px}#readout{width:52px}
+ .design{grid-template-columns:1fr;gap:18px}.scroll{overflow:auto}td,th{font-size:12px;padding:9px 4px}
+ h2{font-size:29px}th{letter-spacing:0}.stage b{font-size:15px}#pick{padding:5px 3px}
+}
+</style>
+<main>
+<header><div class="wordmark"><svg width="29" height="29" viewBox="-16 -16 32 32" stroke="#edd3a1" fill="none" stroke-width=".95"><path d="M0-15 10.6-10.6 15 0 10.6 10.6 0 15-10.6 10.6-15 0-10.6-10.6Z M0-15 10.6 10.6-15 0 10.6-10.6 0 15-10.6-10.6 15 0-10.6 10.6Z"/></svg>BRILLIANT</div><nav><a href="#view">Compare</a><a href="#cut">Geometry</a><a href="#tests">Results</a></nav></header>
+<section id="view">
+<div class="intro row"><div><div class="kicker">01 &nbsp; / &nbsp; Optical simulation</div><h1>Diamond cut comparison</h1></div>
+<div class="switch"><button id="studio" aria-pressed="true">Studio lights</button><button id="dome" aria-pressed="false">Diffuse dome</button></div></div>
+<div class="stage" id="stage">
+<div><img id="left" alt="Reference round brilliant under simulated lighting"><span class="tag">Reference · 57 facets</span><b>Round brilliant</b></div>
+<div><img id="right" alt="Proposed cut under the same lighting"><label for="pick" class="tag" id="label">Proposed · 92 facets</label><select id="pick"><option value="bright">13 sectors · Brightness</option><option value="balance">15 sectors · Balance</option></select></div>
+</div>
+<div class="playbar"><button id="play">▶ &nbsp; Play</button><input id="tilt" aria-label="Stone tilt in degrees" type="range" min="-10" max="10" value="0" step=".5"><output id="readout">0.0°</output><button id="zero">Face up</button></div>
+<div class="metrics" id="metrics"></div>
+<p class="note" id="caption"></p>
+</section>
+<section id="cut">
+<div class="row"><div><div class="kicker">02 &nbsp; / &nbsp; Facet map</div><h2>Explore the geometry</h2></div>
+<select id="geometry" aria-label="Choose model"><option value="bright">13 sectors · Brightness</option><option value="balance">15 sectors · Balance</option><option value="flash">16 sectors · Sparkle</option><option value="eight">8 sectors · Alternate</option><option value="ref">8 sectors · Reference</option></select></div>
+<div class="design"><div><canvas width="1120" height="780" tabindex="0" id="mesh" aria-label="3D model, drag or use arrow keys to rotate"></canvas>
+<div class="views"><button id="top">Crown</button><button id="side">Profile</button><button id="bottom">Pavilion</button></div><p class="note" style="text-align:center">Drag the model or use the arrow keys to rotate.</p></div>
+<div><dl id="spec"></dl><div class="actions"><button id="obj">Save 3D model ↓</button><button id="csv">Facet angles ↓</button></div>
+<p class="note">6.50 mm diameter. Facet count excludes the vertical girdle. The table percentage uses the diameter of its circumscribed circle.</p></div></div>
+</section>
+<section id="tests">
+<div class="row"><div><div class="kicker">03 &nbsp; / &nbsp; Validation</div><h2>What changed under different lights?</h2></div>
+<select id="scenario" aria-label="Test conditions"><option value="validation">Standard · 12° shadow</option><option value="shadow">Larger shadow · 20°</option><option value="small">Smaller shadow · 7°</option><option value="tilted">Wider motion · ±20°</option><option value="fine">Fine motion · 0.5° steps</option><option value="axial">Face up · stationary</option></select></div>
+<div class="scroll"><table><thead><tr><th>Design</th><th>Brightness</th><th>Sparkle</th><th>Below horizon</th><th>Shadow</th></tr></thead><tbody id="results"></tbody></table></div>
+<p id="interpret"></p>
+<details open><summary>How to read the measurements</summary>
+<p>Brightness compares average radiance toward the viewer with a uniformly bright upper dome. The viewer blocks a cone around the line of sight. Below the horizon the scene is black. The missing fraction is the tiny amount of light left in the stone at the tracing limit.</p>
+<p>Sparkle measures how much the reflected image changes during a small tilt under a randomly placed soft spotlight. Larger numbers mean stronger fluctuations. The score for fine detail treats each ray and wavelength separately. The patch test blends colors and adjacent points over 0.13 mm before measuring the change.</p>
+<p>The comparison above uses identical lighting and exposure for both stones. Studio lights illustrate one arrangement of panels and spots. The diffuse dome shows the brightness test. The numbers average many orientations, independent of the frame on screen.</p></details>
+<details><summary>Search and limits</summary><p>We screened 23,950 distinct geometries and reranked 95 finalists with the same 131,072 sample pairs per design. We then used 655,360 fresh pairs per design in the standard validation. We gave brightness and fine-detail sparkle equal weight in a geometric mean.</p>
+<p>These ideal, unmounted models have perfectly smooth facets. Real polishing, settings, tilt, lighting, and viewing distance can change the ranking. The study does not predict a grading report or prove a global optimum.</p></details>
+</section>
+<footer>Optical model &nbsp; / &nbsp; <a href="https://refractiveindex.info/?shelf=main&amp;book=C&amp;page=Peter">Diamond dispersion</a> &nbsp; · &nbsp; <a href="https://www.gia.edu/diamond-cut/cut-grade-research-background">GIA cut research</a> &nbsp; · &nbsp; <a href="#view">Back to comparison ↑</a></footer>
+</main>
+<script>
+const $=id=>document.getElementById(id), stats=__STATS__, models=__MODELS__, files=__FILES__;
+const frames=__IMAGES__;
+const pct=x=>(100*x).toFixed(1)+'%',signed=x=>(x<0?'−':'+')+Math.abs(x).toFixed(1);
+let mode='s',playing=false,timer,step=1;
+function show(){
+ const n=20+2*Number($('tilt').value);
+ $('readout').value=(n/2-10).toFixed(1)+'°';
+ $('left').src=frames.ref[mode][n];$('right').src=frames[$('pick').value][mode][n];
+}
+function compare(){
+ const a=stats.validation.ref,b=stats.validation[$('pick').value];
+ $('label').textContent='Proposed · '+(7*b.n+1)+' facets';
+ $('metrics').innerHTML=[['Brightness',signed(100*(b.B-a.B))+' pp',pct(a.B)+' → '+pct(b.B)],['Fine sparkle',signed(100*(b.S/a.S-1))+'%',a.S.toFixed(3)+' → '+b.S.toFixed(3)],['Patch sparkle',signed(100*(b.dense/a.dense-1))+'%',a.dense.toFixed(3)+' → '+b.dense.toFixed(3)]].map(([k,v,t])=>'<div><small>'+k+'</small><b>'+v+'</b><span>'+t+'</span></div>').join('');
+ $('caption').textContent='Standard test averages across tilt angles. Brightness changes are in percentage points. Patch sparkle combines light across a 0.13 mm spot.';
+ $('geometry').value=$('pick').value;geometry();show();
+}
+function pause(){clearInterval(timer);playing=false;$('play').textContent='▶  Play'}
+$('play').onclick=()=>{
+ if(playing)return pause();
+ playing=true;$('play').textContent='Ⅱ  Pause';
+ timer=setInterval(()=>{let x=Number($('tilt').value);if(x>=10)step=-1;if(x<=-10)step=1;$('tilt').value=x+.5*step;show()},85)
+};
+$('zero').onclick=()=>{pause();$('tilt').value=0;show()};
+$('tilt').oninput=()=>{pause();show()};
+$('pick').onchange=compare;
+for(let id of ['studio','dome'])$(id).onclick=()=>{mode=id[0];for(let b of ['studio','dome'])$(b).setAttribute('aria-pressed',String(id===b));show()};
+let start;
+$('stage').onpointerdown=e=>{
+ if(e.target.closest('select,label'))return;
+ pause();start=[e.clientX,Number($('tilt').value)];$('stage').setPointerCapture(e.pointerId)
+};
+$('stage').onpointermove=e=>{if(start){$('tilt').value=start[1]+(e.clientX-start[0])*40/$('stage').clientWidth;show()}};
+$('stage').onlostpointercapture=()=>start=null;
+function tests(){
+ const d=stats[$('scenario').value],best=k=>Math.max(...Object.values(d).map(x=>x[k]));
+ const cell=(x,key)=>'<td class="'+(x[key]===best(key)?'best':'')+'">'+(key==='B'?pct(x.B):$('scenario').value==='axial'?'—':x.S.toFixed(3))+'</td>';
+ $('results').innerHTML=Object.entries({ref:'Reference',eight:'Alternate 8',bright:'Brightness 13',balance:'Balance 15',flash:'Sparkle 16'}).map(([k,v])=>'<tr><td>'+v+'</td>'+cell(d[k],'B')+cell(d[k],'S')+'<td>'+pct(d[k].down)+'</td><td>'+pct(d[k].blocked)+'</td></tr>').join('');
+ $('interpret').textContent='The 13-sector cut returns '+(100*(d.bright.B-d.ref.B)).toFixed(1)+' percentage points more light than the reference in this test. '+($('scenario').value==='axial'?'The stones are stationary, so there is no moving sparkle.':'Sparkle here measures fine detail. The patch test above shows what happens when those details blend together.');
+}
+$('scenario').onchange=tests;
+let az=.22,tilt=-1.03,drag;
+const canvas=$('mesh'),ctx=canvas.getContext('2d');
+function draw(){
+ const m=models[$('geometry').value],c=Math.cos(az),s=Math.sin(az),a=Math.cos(tilt),b=Math.sin(tilt);
+ function rotate([x,y,z]){return [x*c-y*s,(x*s+y*c)*a-z*b,(x*s+y*c)*b+z*a]}
+ const pts=m.v.map(rotate),offset=(Math.min(...pts.map(p=>p[1]))+Math.max(...pts.map(p=>p[1])))/2;
+ ctx.clearRect(0,0,1120,780);
+ m.f.forEach((face,i)=>{
+  const [x,y,z]=rotate(m.n[i]);if(z<0)return;
+  ctx.beginPath();face.forEach(j=>ctx.lineTo(560+pts[j][0]*112,390-(pts[j][1]-offset)*112));ctx.closePath();
+  const light=Math.max(0,-.52*x+.52*y+.66*z);
+  ctx.fillStyle='hsl(211 25% '+(11+light*25)+'%)';ctx.fill();
+  ctx.lineWidth=i===0?2.8:1.55;ctx.strokeStyle=i===0?'#edcf92':'#aec2d5';ctx.stroke();
+ });
+}
+function geometry(){
+ const q=stats.validation[$('geometry').value];
+ $('spec').innerHTML=Object.entries({'Optical facets':(7*q.n+1)+' + '+8*q.n+' girdle','Table':pct(q.t),'Crown angle':Number(q.c.toFixed(2))+'°','Pavilion angle':Number(q.p.toFixed(2))+'°','Star length':pct(q.s),'Lower half':pct(q.l),'Girdle':pct(q.min_g)+' – '+pct(q.g),'Total depth':pct(q.depth)+' · '+(q.depth*6.5).toFixed(3)+' mm'}).map(([k,v])=>'<div><dt>'+k+'</dt><dd>'+v+'</dd></div>').join('');draw()
+}
+$('geometry').onchange=geometry;
+canvas.onpointerdown=e=>{drag=[e.clientX,e.clientY,az,tilt];canvas.setPointerCapture(e.pointerId)};
+canvas.onpointermove=e=>{if(drag){az=drag[2]+(e.clientX-drag[0])*.009;tilt=drag[3]+(e.clientY-drag[1])*.009;draw()}};
+canvas.onlostpointercapture=()=>drag=null;
+canvas.onkeydown=e=>{if(!e.key.startsWith('Arrow'))return;e.preventDefault();az+=.1*((e.key==='ArrowRight')-(e.key==='ArrowLeft'));tilt+=.1*((e.key==='ArrowDown')-(e.key==='ArrowUp'));draw()};
+for(let [id,t] of [['top',0],['side',-Math.PI/2],['bottom',Math.PI]])$(id).onclick=()=>{tilt=t;az=0;draw()};
+for(let ext of ['obj','csv'])$(ext).onclick=()=>{
+ const id=$('geometry').value,a=document.createElement('a');
+ a.href=URL.createObjectURL(new Blob([files[id][ext]],{type:'text/plain'}));a.download=id+(ext==='csv'?'-facets':'')+'.'+ext;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)
+};
+compare();tests();
+</script>
+</html>

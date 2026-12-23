@@ -1,0 +1,5 @@
+Spot kernel passed independent numerical integration.
+hexagon 29 replayed, top B 0.840041686901 largest other B plus residual 0.8327603836603834
+square 28 replayed, top B 0.828705681416 largest other B plus residual 0.8273901479250343
+rectangle 27 replayed, top B 0.758675747673 largest other B plus residual 0.7468206583744292
+oval 15 replayed, top B 0.830559512192 largest other B plus residual 0.8330618246336899

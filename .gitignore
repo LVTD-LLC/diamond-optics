@@ -1,0 +1,11 @@
+frames/
+search
+render
+patch
+check
+__pycache__/
+.venv/
+.ruff_cache/
+round/compare.html
+round/comparison.mp4
+*-render.log
